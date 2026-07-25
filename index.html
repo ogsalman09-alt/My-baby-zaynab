@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>لزينب 🥹💕</title>
+<style>
+  :root{
+    --pink-hot: #FF69B4;
+    --pink-light: #FFC0CB;
+    --white: #ffffff;
+    --pink-deep: #E8558F;
+    --shadow: rgba(255, 105, 180, 0.25);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow-x: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(160deg, #ffe4ee 0%, #ffc0cb 45%, #ff9fc0 100%);
+    background-attachment: fixed;
+  }
+
+  #app {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  /* ---------- Floating background particles ---------- */
+  #bg-particles {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .floaty {
+    position: absolute;
+    bottom: -10%;
+    opacity: 0.75;
+    animation: floatUp linear infinite;
+    user-select: none;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.8; }
+    50% { transform: translateY(-55vh) translateX(15px) rotate(180deg); }
+    90% { opacity: 0.7; }
+    100% { transform: translateY(-110vh) translateX(-10px) rotate(360deg); opacity: 0; }
+  }
+
+  /* ---------- Glass card ---------- */
+  .card {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 440px;
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 32px;
+    box-shadow: 0 20px 50px var(--shadow), 0 2px 8px rgba(255,255,255,0.6) inset;
+    padding: 36px 28px;
+    text-align: center;
+    animation: cardIn 0.6s cubic-bezier(.2,.9,.3,1.2);
+  }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(30px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  h1.title {
+    font-size: 1.9rem;
+    margin: 0 0 8px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, var(--pink-deep), var(--pink-hot));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  p.subtitle {
+    color: #a44a6d;
+    margin: 6px 0;
+    font-size: 1.02rem;
+    font-weight: 500;
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+    padding: 16px 18px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #ffffff, #ffeaf2);
+    color: #c2417a;
+    box-shadow: 0 6px 16px rgba(255,105,180,0.18);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .btn:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 10px 24px rgba(255,105,180,0.3);
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  /* Haptic-like tap feedback (mimics iOS tap bounce) */
+  .btn.tap-active {
+    animation: hapticTap 0.28s ease;
+  }
+
+  @keyframes hapticTap {
+    0% { transform: scale(1); }
+    30% { transform: scale(0.93) rotate(-0.6deg); }
+    62% { transform: scale(1.035) rotate(0.5deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+
+  /* Screen enter transition (fade + slide, re-triggered on every screen change) */
+  .screen-enter {
+    animation: screenIn 0.5s cubic-bezier(.2,.9,.3,1.1);
+  }
+
+  @keyframes screenIn {
+    from { opacity: 0; transform: translateY(18px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Tiny floating tap-reaction emoji */
+  .tap-reaction {
+    position: fixed;
+    pointer-events: none;
+    z-index: 80;
+    font-size: 1.2rem;
+    animation: tapReactionFloat 0.75s ease-out forwards;
+  }
+
+  @keyframes tapReactionFloat {
+    0% { transform: translate(-50%, -50%) scale(0.6); opacity: 1; }
+    100% { transform: translate(-50%, -140%) scale(1.3); opacity: 0; }
+  }
+
+  .btn.primary {
+    background: linear-gradient(135deg, var(--pink-hot), #ff8fc4);
+    color: white;
+    box-shadow: 0 8px 22px rgba(255,105,180,0.45);
+    font-size: 1.15rem;
+  }
+
+  .start-btn-wrap { margin-top: 24px; }
+
+  /* ---------- Progress bar ---------- */
+  .progress-wrap {
+    width: 100%;
+    height: 10px;
+    background: rgba(255,255,255,0.6);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 22px;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.08);
+  }
+
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--pink-hot), #ff9ecb);
+    border-radius: 10px;
+    transition: width 0.5s cubic-bezier(.2,.9,.3,1);
+  }
+
+  .progress-label {
+    font-size: 0.85rem;
+    color: #b25c88;
+    font-weight: 700;
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ---------- Question screen ---------- */
+  .question-text {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #8a2f5c;
+    margin: 4px 0 22px;
+    line-height: 1.4;
+  }
+
+  .q-enter {
+    animation: qIn 0.45s cubic-bezier(.2,.9,.3,1.1);
+  }
+
+  @keyframes qIn {
+    from { opacity: 0; transform: translateX(24px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* ---------- Fake analysis / loading screen ---------- */
+  .loading-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--pink-deep);
+    margin-bottom: 18px;
+  }
+
+  .loading-progress-wrap {
+    width: 100%;
+    height: 12px;
+    background: rgba(255,255,255,0.6);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 22px;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.08);
+    position: relative;
+  }
+
+  .loading-progress-bar {
+    height: 100%;
+    width: 0%;
+    border-radius: 12px;
+    background: linear-gradient(90deg, var(--pink-hot), #ff9ecb, var(--pink-hot));
+    background-size: 200% 100%;
+    animation: shimmer 1.2s linear infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 200% 0%; }
+  }
+
+  .check-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 130px;
+  }
+
+  .check-item {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #8a2f5c;
+    background: rgba(255,255,255,0.5);
+    border-radius: 14px;
+    padding: 10px 14px;
+    text-align: right;
+    animation: checkIn 0.45s cubic-bezier(.2,.9,.3,1.2);
+    box-shadow: 0 4px 10px rgba(255,105,180,0.12);
+  }
+
+  .check-item.result {
+    text-align: center;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--pink-deep);
+    background: linear-gradient(135deg, #ffe4ee, #ffffff);
+    animation: checkIn 0.5s cubic-bezier(.2,.9,.3,1.2), heartBeat 1.2s ease-in-out infinite 0.5s;
+  }
+
+  @keyframes checkIn {
+    from { opacity: 0; transform: translateY(10px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* ---------- Final reveal question ---------- */
+  .final-title {
+    font-size: 1.15rem;
+    color: #a44a6d;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .final-question {
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: var(--pink-deep);
+    margin: 10px 0 30px;
+    line-height: 1.35;
+  }
+
+  .final-btns {
+    position: relative;
+    height: 200px;
+  }
+
+  #yesBtn {
+    position: relative;
+    z-index: 3;
+  }
+
+  #noBtn {
+    position: absolute;
+    z-index: 3;
+    top: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: auto;
+    padding: 16px 34px;
+    transition: top 0.28s cubic-bezier(.3,1.5,.4,1), left 0.28s cubic-bezier(.3,1.5,.4,1);
+  }
+
+  .escape-msg {
+    position: absolute;
+    top: -34px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #d6437f;
+    white-space: nowrap;
+    animation: popMsg 1s ease forwards;
+    pointer-events: none;
+  }
+
+  @keyframes popMsg {
+    0% { opacity: 0; transform: translate(-50%, 10px) scale(0.8); }
+    15% { opacity: 1; transform: translate(-50%, 0) scale(1.1); }
+    30% { transform: translate(-50%, 0) scale(1); }
+    80% { opacity: 1; }
+    100% { opacity: 0; transform: translate(-50%, -10px) scale(0.9); }
+  }
+
+  /* ---------- Celebration screen ---------- */
+  .celebrate-emoji {
+    font-size: 4rem;
+    margin: 10px 0;
+    animation: heartBeat 1.2s ease-in-out infinite;
+  }
+
+  @keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.15); }
+    45% { transform: scale(0.98); }
+    60% { transform: scale(1.1); }
+  }
+
+  .celebrate-line {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #8a2f5c;
+    margin: 8px 0;
+    opacity: 0;
+    animation: lineIn 0.6s ease forwards;
+  }
+
+  @keyframes lineIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .celebrate-chip {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 10px 18px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #fff, #ffeaf2);
+    color: #c2417a;
+    font-weight: 700;
+    font-size: 0.95rem;
+    box-shadow: 0 6px 16px rgba(255,105,180,0.2);
+    opacity: 0;
+    animation: lineIn 0.6s ease forwards;
+  }
+
+  /* Confetti + sparkles + hearts overlay */
+  #celebration-layer {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 50;
+  }
+
+  .confetti-piece {
+    position: absolute;
+    top: -20px;
+    border-radius: 3px;
+    animation: confettiFall linear forwards;
+  }
+
+  @keyframes confettiFall {
+    to {
+      transform: translateY(115vh) rotate(720deg);
+      opacity: 0.4;
+    }
+  }
+
+  .burst-heart {
+    position: absolute;
+    animation: burstUp 1.8s ease-out forwards;
+  }
+
+  @keyframes burstUp {
+    0% { transform: translateY(0) scale(0.4); opacity: 1; }
+    100% { transform: translateY(-70vh) scale(1.3); opacity: 0; }
+  }
+
+  .sparkle {
+    position: absolute;
+    animation: sparklePop 1s ease-out forwards;
+  }
+
+  @keyframes sparklePop {
+    0% { transform: scale(0) rotate(0deg); opacity: 1; }
+    50% { transform: scale(1.3) rotate(90deg); opacity: 1; }
+    100% { transform: scale(0) rotate(180deg); opacity: 0; }
+  }
+
+  .hidden { display: none !important; }
+
+  @media (max-width: 380px) {
+    .card { padding: 28px 20px; border-radius: 26px; }
+    h1.title { font-size: 1.6rem; }
+    .final-question { font-size: 1.4rem; }
+  }
+</style>
+</head>
+<body>
+
+<div id="bg-particles"></div>
+
+<div id="app">
+
+  <!-- SCREEN: Intro -->
+  <div class="card" id="screen-intro">
+    <h1 class="title">سلام زينب 🥹💕</h1>
+    <p class="subtitle">درت هاد الحاجة غير عليك ❤️</p>
+    <p class="subtitle">جاوبي بصراحة ها؟ 😌</p>
+    <div class="start-btn-wrap">
+      <button class="btn primary" id="startBtn">بدا 💖</button>
+    </div>
+  </div>
+
+  <!-- SCREEN: Questions -->
+  <div class="card hidden" id="screen-question">
+    <div class="progress-label" id="progressLabel">السؤال 1/9</div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar" style="width:10%"></div>
+    </div>
+    <div id="questionContent"></div>
+  </div>
+
+  <!-- SCREEN: Fake analysis / loading -->
+  <div class="card hidden" id="screen-loading">
+    <div class="loading-title">⏳ جاري تحليل الأجوبة...</div>
+    <div class="loading-progress-wrap">
+      <div class="loading-progress-bar" id="loadingProgressBar"></div>
+    </div>
+    <div class="check-list" id="checkList"></div>
+  </div>
+
+  <!-- SCREEN: Final Reveal -->
+  <div class="card hidden" id="screen-final">
+    <div class="final-title">بقات غير هادي... 🥹💕</div>
+    <div class="final-question">واش تبغي تخرجي معايا غدا؟ 🥹💖</div>
+    <div class="final-btns">
+      <button class="btn primary" id="yesBtn">💖 أكيد</button>
+      <button class="btn" id="noBtn">🙅 لا</button>
+    </div>
+  </div>
+
+  <!-- SCREEN: Celebration -->
+  <div class="card hidden" id="screen-celebrate">
+    <div class="celebrate-emoji">🥹❤️</div>
+    <div class="celebrate-line" style="animation-delay:0.1s">وااااااااااااااااا</div>
+    <div class="celebrate-line" style="animation-delay:0.5s">عرفت بلي غادي تقولي أكيد 😌</div>
+    <div class="celebrate-line" style="animation-delay:0.9s">صافي... غدا موعدنا ❤️</div>
+    <div class="celebrate-line" style="animation-delay:1.3s">فرحتيني بزاف 🥹</div>
+    <div class="celebrate-chip" style="animation-delay:1.8s">📍 نخلي تفاصيل الخروجة عندي 😎</div>
+  </div>
+
+</div>
+
+<div id="celebration-layer"></div>
+
+<script>
+/* =========================================================
+   DATA: quiz questions
+   ========================================================= */
+const questions = [
+  {
+    text: "قبل ما نبداو... شكون نتي؟ 🥹",
+    options: ["❤️ زينب", "🐸 ضفدع", "👽 كائن فضائي", "👑 ملكة الكون"]
+  },
+  {
+    text: "إيلا قلت ليك 'كاين حاجة كنبغي نگولها ليك غدا'، شنو غادي تخمني؟ 🤔",
+    options: ["😳 خير ان شاء الله", "😂 غادي تجيني بجوج قهوة", "🥹 ماعرفتش والله", "💭 حاجة مهمة بزاف"]
+  },
+  {
+    text: "شحال كتحمليني؟ من 1 لـ 10 😏",
+    options: ["9", "10", "11 (زيادة)", "بلا رقم، بزاف"]
+  },
+  {
+    text: "كيفاش كتشوفي سلمان اليوم؟ 👀",
+    options: ["😎 مازال زوين", "🤓 ظريف بحال دابا", "🥹 خصو يبان شوية", "💖 هو غير هو"]
+  },
+  {
+    text: "إيلا قلت ليك نمشيو لمكان سري غدا، واش غادي تتبعيني بلا ما تسولي؟ 🕵️‍♀️",
+    options: ["🙈 أيه بلا حتى سؤال", "🤔 غادي نسولك آش كاين", "😂 نتبعك ونضحك عليك", "🥹 كيفما بغيتي"]
+  },
+  {
+    text: "هاد الكويز بدا يبان ليك مشكوك فيه، لا ولا لا؟ 😏",
+    options: ["😳 بزاف بزاف", "🤨 شوية", "🕵️ واضح راك خطط ليا شي حاجة", "😌 عادي، كنثق فيك"]
+  },
+  {
+    text: "واش حسيتي بلي كاين شي حاجة كتقرا بين السطور؟ 👀",
+    options: ["😏 أيه فهمت", "😂 لا، غير كويز", "🥹 يمكن...", "💭 قوليها ليا دابا"]
+  },
+  {
+    text: "آخر حاجة قبل ما نكشف ليك كلشي... واش راكي حاضرة؟ 🥹",
+    options: ["😌 أيه حاضرة", "😳 خايفة شوية", "💖 متحمسة", "🏃 هربي ولا بقاي؟"]
+  },
+  {
+    text: "خاص نسولك... واش قلبك دايره ليا؟ ❤️",
+    options: ["❤️ أيه", "🥹 دايما", "😳 علاش هاد السؤال", "💕 واضح لا"]
+  }
+];
+
+let currentQ = 0;
+const TOTAL = questions.length + 1; // +1 for the final reveal "question"
+
+/* =========================================================
+   Floating background particles (hearts / sparkles)
+   ========================================================= */
+const bgLayer = document.getElementById('bg-particles');
+const floatEmojis = ['💕','💗','🌸','✨','💖','🎀'];
+
+function spawnFloaty() {
+  const el = document.createElement('div');
+  el.className = 'floaty';
+  el.textContent = floatEmojis[Math.floor(Math.random() * floatEmojis.length)];
+  const size = 16 + Math.random() * 22;
+  el.style.fontSize = size + 'px';
+  el.style.left = Math.random() * 100 + 'vw';
+  const duration = 9 + Math.random() * 8;
+  el.style.animationDuration = duration + 's';
+  bgLayer.appendChild(el);
+  setTimeout(() => el.remove(), duration * 1000 + 500);
+}
+
+// Seed some immediately, then keep spawning
+for (let i = 0; i < 8; i++) setTimeout(spawnFloaty, i * 400);
+setInterval(spawnFloaty, 900);
+
+/* =========================================================
+   Screen navigation helpers
+   ========================================================= */
+const screenIntro = document.getElementById('screen-intro');
+const screenQuestion = document.getElementById('screen-question');
+const screenLoading = document.getElementById('screen-loading');
+const screenFinal = document.getElementById('screen-final');
+const screenCelebrate = document.getElementById('screen-celebrate');
+
+const allScreens = [screenIntro, screenQuestion, screenLoading, screenFinal, screenCelebrate];
+
+function showScreen(el) {
+  allScreens.forEach(s => s.classList.add('hidden'));
+  el.classList.remove('hidden');
+
+  // Re-trigger the fade/slide entrance animation every time (Apple-style transition)
+  el.classList.remove('screen-enter');
+  void el.offsetWidth; // force reflow so the animation restarts
+  el.classList.add('screen-enter');
+}
+
+/* =========================================================
+   Question rendering
+   ========================================================= */
+const progressLabel = document.getElementById('progressLabel');
+const progressBar = document.getElementById('progressBar');
+const questionContent = document.getElementById('questionContent');
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  const qNum = currentQ + 1;
+
+  progressLabel.textContent = `السؤال ${qNum}/${TOTAL}`;
+  progressBar.style.width = (qNum / TOTAL * 100) + '%';
+
+  const wrap = document.createElement('div');
+  wrap.className = 'q-enter';
+
+  const qText = document.createElement('div');
+  qText.className = 'question-text';
+  qText.textContent = q.text;
+  wrap.appendChild(qText);
+
+  q.options.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'btn';
+    btn.textContent = opt;
+    btn.onclick = () => nextQuestion();
+    wrap.appendChild(btn);
+  });
+
+  questionContent.innerHTML = '';
+  questionContent.appendChild(wrap);
+}
+
+function nextQuestion() {
+  currentQ++;
+  if (currentQ < questions.length) {
+    renderQuestion();
+  } else {
+    // quiz is done — run the fake "analysis" sequence before the reveal
+    startLoadingSequence();
+  }
+}
+
+/* =========================================================
+   Fake analysis / loading sequence (before the final reveal)
+   ========================================================= */
+const loadingProgressBar = document.getElementById('loadingProgressBar');
+const checkList = document.getElementById('checkList');
+
+function startLoadingSequence() {
+  showScreen(screenLoading);
+  checkList.innerHTML = '';
+  loadingProgressBar.style.width = '0%';
+
+  // Fill the progress bar smoothly over the whole sequence
+  requestAnimationFrame(() => {
+    loadingProgressBar.style.transition = 'width 3.3s cubic-bezier(.25,.7,.35,1)';
+    loadingProgressBar.style.width = '100%';
+  });
+
+  const steps = [
+    { delay: 500, text: '✔ نسبة الضحك' },
+    { delay: 1150, text: '✔ نسبة الزين' },
+    { delay: 1800, text: '✔ نسبة اللطافة' },
+    { delay: 2450, text: '🤖 الذكاء الاصطناعي كيحسب...' }
+  ];
+  steps.forEach(s => setTimeout(() => addCheckItem(s.text), s.delay));
+
+  // Final result line
+  setTimeout(() => addCheckItem('النتيجة جاهزة 🥹', true), 3150);
+
+  // Move on to the real question
+  setTimeout(() => {
+    showScreen(screenFinal);
+    initNoButtonEscape();
+  }, 4050);
+}
+
+function addCheckItem(text, isResult) {
+  const el = document.createElement('div');
+  el.className = isResult ? 'check-item result' : 'check-item';
+  el.textContent = text;
+  checkList.appendChild(el);
+}
+
+document.getElementById('startBtn').addEventListener('click', () => {
+  showScreen(screenQuestion);
+  renderQuestion();
+});
+
+/* =========================================================
+   The impossible-to-press NO button
+   ========================================================= */
+const finalBtnsWrap = document.querySelector('.final-btns');
+const noBtn = document.getElementById('noBtn');
+const yesBtn = document.getElementById('yesBtn');
+
+const escapeMessages = [
+  "😂 ههه لا لا",
+  "🏃 سيري حاولي مرة أخرى",
+  "😌 قريبة",
+  "😭 مستحيل",
+  "💖 جاوبي بصراحة"
+];
+
+let noBtnActive = false;
+let escapeCooldown = false;
+
+function getSafeRandomPosition() {
+  const wrapRect = finalBtnsWrap.getBoundingClientRect();
+  const btnRect = noBtn.getBoundingClientRect();
+  const maxLeft = Math.max(wrapRect.width - btnRect.width - 10, 10);
+  const maxTop = Math.max(wrapRect.height - btnRect.height - 10, 10);
+  const newLeft = Math.random() * maxLeft;
+  const newTop = Math.random() * maxTop;
+  return { left: newLeft, top: newTop };
+}
+
+function escapeNoButton() {
+  if (escapeCooldown) return;
+  escapeCooldown = true;
+
+  const pos = getSafeRandomPosition();
+  noBtn.style.left = pos.left + 'px';
+  noBtn.style.top = pos.top + 'px';
+  noBtn.style.transform = 'none';
+
+  showEscapeMessage();
+
+  setTimeout(() => { escapeCooldown = false; }, 260);
+}
+
+function showEscapeMessage() {
+  const msg = document.createElement('div');
+  msg.className = 'escape-msg';
+  msg.textContent = escapeMessages[Math.floor(Math.random() * escapeMessages.length)];
+  finalBtnsWrap.appendChild(msg);
+  setTimeout(() => msg.remove(), 1000);
+}
+
+function initNoButtonEscape() {
+  if (noBtnActive) return;
+  noBtnActive = true;
+
+  // put NO at an initial random spot after layout settles
+  requestAnimationFrame(() => {
+    const pos = getSafeRandomPosition();
+    noBtn.style.left = pos.left + 'px';
+    noBtn.style.top = pos.top + 'px';
+    noBtn.style.transform = 'none';
+  });
+
+  // Desktop: track mouse proximity
+  document.addEventListener('mousemove', handleMouseProximity);
+  // Also escape on direct hover just in case
+  noBtn.addEventListener('mouseenter', escapeNoButton);
+  noBtn.addEventListener('click', (e) => { e.preventDefault(); escapeNoButton(); });
+
+  // Touch: escape on touchstart near it, and on touchmove proximity
+  document.addEventListener('touchstart', handleTouchProximity, { passive: true });
+  document.addEventListener('touchmove', handleTouchProximity, { passive: true });
+  noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); escapeNoButton(); }, { passive: false });
+}
+
+const PROXIMITY_RADIUS = 90; // px
+
+function handleMouseProximity(e) {
+  if (screenFinal.classList.contains('hidden')) return;
+  const rect = noBtn.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  const dist = Math.hypot(e.clientX - cx, e.clientY - cy);
+  if (dist < PROXIMITY_RADIUS) {
+    escapeNoButton();
+  }
+}
+
+function handleTouchProximity(e) {
+  if (screenFinal.classList.contains('hidden')) return;
+  const touch = e.touches[0];
+  if (!touch) return;
+  const rect = noBtn.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  const dist = Math.hypot(touch.clientX - cx, touch.clientY - cy);
+  if (dist < PROXIMITY_RADIUS) {
+    escapeNoButton();
+  }
+}
+
+/* =========================================================
+   Haptic-like tap feedback + floating emoji reactions
+   (fires on every button in the app for a premium feel)
+   ========================================================= */
+const reactionEmojis = ['✨', '💫', '💖', '🌸'];
+
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('.btn');
+  if (!btn) return;
+
+  // quick iOS-style bounce
+  btn.classList.remove('tap-active');
+  void btn.offsetWidth;
+  btn.classList.add('tap-active');
+
+  // small floating emoji right where she tapped
+  spawnTapReaction(e.clientX, e.clientY);
+});
+
+function spawnTapReaction(x, y) {
+  const el = document.createElement('div');
+  el.className = 'tap-reaction';
+  el.textContent = reactionEmojis[Math.floor(Math.random() * reactionEmojis.length)];
+  el.style.left = x + 'px';
+  el.style.top = y + 'px';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 800);
+}
+
+/* =========================================================
+   YES button -> celebration
+   ========================================================= */
+yesBtn.addEventListener('click', () => {
+  playCuteSound();
+  showScreen(screenCelebrate);
+  launchCelebration();
+});
+
+/* =========================================================
+   Celebration: confetti, hearts, sparkles
+   ========================================================= */
+const celebrationLayer = document.getElementById('celebration-layer');
+const confettiColors = ['#FF69B4', '#FFC0CB', '#ffffff', '#ff9ecb', '#ffe0ec'];
+
+function launchCelebration() {
+  // Confetti burst
+  for (let i = 0; i < 80; i++) {
+    setTimeout(() => spawnConfetti(), i * 25);
+  }
+  // Hearts burst
+  for (let i = 0; i < 30; i++) {
+    setTimeout(() => spawnBurstHeart(), i * 60);
+  }
+  // Sparkles
+  for (let i = 0; i < 25; i++) {
+    setTimeout(() => spawnSparkle(), i * 80);
+  }
+
+  // keep gentle ambience going after initial burst
+  setInterval(() => {
+    spawnConfetti();
+    spawnBurstHeart();
+  }, 700);
+}
+
+function spawnConfetti() {
+  const el = document.createElement('div');
+  el.className = 'confetti-piece';
+  const size = 6 + Math.random() * 8;
+  el.style.width = size + 'px';
+  el.style.height = (size * 0.4) + 'px';
+  el.style.background = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+  el.style.left = Math.random() * 100 + 'vw';
+  const duration = 2.5 + Math.random() * 2;
+  el.style.animationDuration = duration + 's';
+  celebrationLayer.appendChild(el);
+  setTimeout(() => el.remove(), duration * 1000 + 200);
+}
+
+const heartEmojis = ['💖','💕','💗','🌸','💝'];
+function spawnBurstHeart() {
+  const el = document.createElement('div');
+  el.className = 'burst-heart';
+  el.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+  el.style.fontSize = (18 + Math.random() * 22) + 'px';
+  el.style.left = Math.random() * 100 + 'vw';
+  el.style.bottom = '0px';
+  celebrationLayer.appendChild(el);
+  setTimeout(() => el.remove(), 2000);
+}
+
+function spawnSparkle() {
+  const el = document.createElement('div');
+  el.className = 'sparkle';
+  el.textContent = '✨';
+  el.style.fontSize = (14 + Math.random() * 16) + 'px';
+  el.style.left = Math.random() * 100 + 'vw';
+  el.style.top = Math.random() * 100 + 'vh';
+  celebrationLayer.appendChild(el);
+  setTimeout(() => el.remove(), 1100);
+}
+
+/* =========================================================
+   Cute sound effect, generated via Web Audio API
+   (no external audio files)
+   ========================================================= */
+function playCuteSound() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AudioCtx();
+    const notes = [523.25, 659.25, 783.99, 1046.5]; // C5 E5 G5 C6 - happy little arpeggio
+
+    notes.forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      const startTime = ctx.currentTime + i * 0.12;
+      gain.gain.setValueAtTime(0, startTime);
+      gain.gain.linearRampToValueAtTime(0.18, startTime + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.35);
+
+      osc.start(startTime);
+      osc.stop(startTime + 0.4);
+    });
+  } catch (e) {
+    // Audio not available — celebration still works visually
+    console.log('Audio unavailable', e);
+  }
+}
+</script>
+
+</body>
+</html>
